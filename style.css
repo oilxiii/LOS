@@ -61,3 +61,29 @@
 #popup .route-label{align-self:center;text-align:center;overflow-wrap:anywhere;font-size:10px;color:#ffe3a6}
 #popup .route-label .th{font-size:9px;margin:1px 0 0}
 #popup .action-buttons button:disabled,#popup .route-arrow:disabled{opacity:.45}
+
+/* Alpha 0.5.5: portrait-only horizontal bottom panel. Board remains map-first. */
+@media (orientation:portrait){
+ #popup,#popup.collapsed{width:100%;max-width:100%;border-radius:9px;max-height:58%;}
+ #popup .panel-header{padding:4px 6px;}
+ #popup .panel-handle{padding:2px 3px;}
+ #popup:not(.collapsed) .panel-body{display:grid;grid-template-columns:minmax(0, 0.9fr) minmax(0, 1.25fr);grid-template-rows:auto 1fr;align-items:start;gap:6px;padding:6px;}
+ #popup .panel-body>.action-buttons{grid-column:1;grid-row:1;grid-template-columns:1fr;gap:4px;}
+ #popup .panel-body>.target-summary{grid-column:2;grid-row:1 / span 2;min-width:0;border-top:0;border-left:1px solid #7298ab70;padding:0 0 0 6px;align-self:start;}
+ #popup .panel-body>.panel-controls{grid-column:1;grid-row:2;align-self:start;gap:3px;}
+ #popup .panel-body:not(:has(.target-summary)) {grid-template-columns:1fr;grid-template-rows:auto auto;}
+ #popup .panel-body:not(:has(.target-summary))>.action-buttons{grid-template-columns:repeat(2,minmax(0,1fr));}
+ #popup .panel-body:not(:has(.target-summary))>.panel-controls{grid-column:1;grid-row:2;}
+ #popup .action-buttons button,#popup .target-buttons button{min-height:33px;font-size:11px;}
+ #popup .target-buttons{grid-template-columns:repeat(2,minmax(0,1fr));}
+ #popup .panel-controls button{font-size:10px;min-height:34px;}
+ #popup .compact-terrain>div{min-width:0;overflow-wrap:anywhere;}
+ #popup .hit-result strong{font-size:17px!important;}
+ #popup .hit-result .acc-value{font-size:12px;}
+ #popup .panel-body:has(.forced-panel){align-content:start;}
+ #popup .panel-body{touch-action:pan-y;}
+}
+@media (orientation:portrait) and (min-width:600px){
+ #popup .panel-body>.action-buttons{grid-template-columns:repeat(2,minmax(0,1fr));}
+ #popup .action-buttons button,#popup .target-buttons button{font-size:12px;min-height:36px;}
+}

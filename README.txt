@@ -1,4 +1,4 @@
-GUNDAM ASSEMBLE — LOS CHECKER ALPHA 0.5.1
+GUNDAM ASSEMBLE — LOS CHECKER ALPHA 0.5.5
 Unofficial tabletop companion · separate from the main game
 
 QUICK START
@@ -40,3 +40,6 @@ Alpha 0.5.3 — Unified panel and faction feedback
 - No calculation changes.
 
 Alpha 0.5.4 — All action/target options visible as buttons; forced movement uses arrow navigation. Hunter’s Edge targets adjacent enemies, including enemy Garrisons and RWS, not only units. Main game files unchanged.
+
+Alpha 0.5.5 — Portrait horizontal panel
+- Portrait: full-width bottom overlay, actions on the left and target data on the right; collapse/expand and vertical dragging retained. Portrait and landscape panel positions independent. Landscape styling unchanged. Board dimensions remain independent of the panel. Short viewports can scroll within the panel. No rules changes.
