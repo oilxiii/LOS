@@ -87,3 +87,15 @@
  #popup .panel-body>.action-buttons{grid-template-columns:repeat(2,minmax(0,1fr));}
  #popup .action-buttons button,#popup .target-buttons button{font-size:12px;min-height:36px;}
 }
+
+/* Alpha 0.5.6 — gentle title motion and directional targeting. */
+#title .title-content:before{animation:titleDrift 18s ease-in-out infinite alternate;transform-origin:50% 50%;will-change:transform}
+#title .title-content h2{animation:titleGlow 4s ease-in-out infinite}
+@keyframes titleDrift{from{transform:scale(1)}to{transform:scale(1.035) translateX(-.6%)}}
+@keyframes titleGlow{0%,100%{box-shadow:0 0 4px #80edff30}50%{box-shadow:0 0 14px #80edff80;text-shadow:0 0 8px #80edff70}}
+#board .aoe-footprint{fill:none;stroke:#ffdf8d;stroke-width:1.15;stroke-opacity:.76;stroke-dasharray:3 3;pointer-events:none}
+#board .aoe-direction{fill:none;stroke:#ffdf78;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;paint-order:stroke;pointer-events:none}
+#board .target-reticle{fill:none;stroke:#ffe37e;stroke-width:1.25;stroke-opacity:.88;stroke-linecap:round;pointer-events:none}
+#board .target-reticle.focused{stroke:#fff2a4;stroke-opacity:1;stroke-width:1.65}
+#popup .aoe-nav{margin:1px 0 3px}
+@media(prefers-reduced-motion:reduce){#title .title-content:before,#title .title-content h2{animation:none;will-change:auto}}

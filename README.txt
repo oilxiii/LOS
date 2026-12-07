@@ -43,3 +43,10 @@ Alpha 0.5.4 — All action/target options visible as buttons; forced movement us
 
 Alpha 0.5.5 — Portrait horizontal panel
 - Portrait: full-width bottom overlay, actions on the left and target data on the right; collapse/expand and vertical dragging retained. Portrait and landscape panel positions independent. Landscape styling unchanged. Board dimensions remain independent of the panel. Short viewports can scroll within the panel. No rules changes.
+
+Alpha 0.5.6 — Directional AoE and targeting feedback
+- Title scene drifts subtly; LOS title glows. Respects reduced-motion preferences.
+- AoE uses one of six directions; arrows rotate the real engine-derived footprint. Initial direction favors eligible enemy units, then total targets.
+- Unit targets sort before Garrison/RWS. A thin yellow crosshair marks the selected target; AoE marks all eligible targets in the selected direction.
+- Manually selected targets remain selectable; terrain preview is still per target.
+- No engine, map, or base terrain formula changes.

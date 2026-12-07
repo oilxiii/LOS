@@ -37,3 +37,12 @@ for(const map of Object.keys(D.maps)){
  const w=L.moves(e).find(x=>x.id==='epyon-heat-rod');assert(L.targets(s,e,w).some(x=>x.piece.id===g.id));assert(L.forcedPaths(s,e,g,w).some(x=>x.path.length===2));
 }
 console.log('14 Hunter’s Edge / Heat Rod target and forced-route regressions passed');
+// Alpha 0.5.6: unit-first ordering even when Garrison is nearer; directional target consistency.
+let directionalCases=0;
+for(const mid of Object.keys(D.maps)){
+ const a={id:801,type:'gundam',kind:'unit',team:'fed',q:6,r:5},g={id:802,type:'garrison',kind:'garrison',team:'zeon',q:6,r:6},u={id:803,type:'gundam',kind:'unit',team:'zeon',q:7,r:6};
+ const s=L.makeState(mid,[a,g,u]);for(const h of Object.values(s.board)){h.elevation=0;h.terrain='ground'};
+ const w=L.moves(a).find(w=>w.range>1);const ts=L.targets(s,a,w,{'6,6':'green','7,6':'green'});assert.deepEqual(ts.map(t=>t.piece.id),[803,802]);
+ for(const d of realUnits){const source={...a,type:d.id};for(const w of L.moves(source).filter(w=>w.aoe)){for(let r=0;r<6;r++){const zones=L.assess(s,source,w,r),cells=new Set(L.pattern(source,w,r)),ts=L.targets(s,source,w,zones);assert(Object.keys(zones).every(k=>cells.has(k)));assert(ts.every(t=>cells.has(E.key(t.piece.q,t.piece.r))&&zones[E.key(t.piece.q,t.piece.r)]==='green'));directionalCases++;}}}
+}
+console.log(`${directionalCases} directional AoE and 2 unit-first priority checks passed`);

@@ -19,7 +19,7 @@ function rollPreview(s,u,t,w){
 }
 function targets(s,u,w,zones=assessAll(s,u,w)){
  const all=[...s.units,...s.garrisons,...s.rws];
- return all.filter(t=>t.id!==u.id&&zones[E.key(t.q,t.r)]==='green'&&(w.kind==='attack'||w.kind.startsWith('enemy')?t.team!==u.team:w.kind.startsWith('ally')?t.team===u.team:false)).map(t=>({piece:t,distance:E.distance(u,t),...rollPreview(s,u,t,w)})).sort((a,b)=>a.distance-b.distance||a.piece.id-b.piece.id);
+ return all.filter(t=>t.id!==u.id&&zones[E.key(t.q,t.r)]==='green'&&(w.kind==='attack'||w.kind.startsWith('enemy')?t.team!==u.team:w.kind.startsWith('ally')?t.team===u.team:false)).map(t=>({piece:t,distance:E.distance(u,t),...rollPreview(s,u,t,w)})).sort((a,b)=>Number(b.piece.kind==='unit')-Number(a.piece.kind==='unit')||a.distance-b.distance||a.piece.id-b.piece.id);
 }
 // Preview forced movement with the same directional/step functions as the main game.
 function forcedEffect(w){
