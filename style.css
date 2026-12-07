@@ -89,13 +89,22 @@
 }
 
 /* Alpha 0.5.6 — gentle title motion and directional targeting. */
-#title .title-content:before{animation:titleDrift 18s ease-in-out infinite alternate;transform-origin:50% 50%;will-change:transform}
-#title .title-content h2{animation:titleGlow 4s ease-in-out infinite}
-@keyframes titleDrift{from{transform:scale(1)}to{transform:scale(1.035) translateX(-.6%)}}
-@keyframes titleGlow{0%,100%{box-shadow:0 0 4px #80edff30}50%{box-shadow:0 0 14px #80edff80;text-shadow:0 0 8px #80edff70}}
+#title .title-content:before{animation:titleDrift 6s ease-in-out infinite alternate;transform-origin:50% 50%;will-change:transform}
+#title .title-content h2{animation:titleGlow 2.8s ease-in-out infinite}
+@keyframes titleDrift{from{transform:scale(1.015) translateX(0)}to{transform:scale(1.105) translateX(-1.8%)}}
+@keyframes titleGlow{0%,100%{box-shadow:0 0 5px #80edff40;text-shadow:2px 2px #101b2c}50%{box-shadow:0 0 20px #80edffb0,inset 0 0 8px #80edff45;text-shadow:0 0 9px #80edffb0}}
 #board .aoe-footprint{fill:none;stroke:#ffdf8d;stroke-width:1.15;stroke-opacity:.76;stroke-dasharray:3 3;pointer-events:none}
 #board .aoe-direction{fill:none;stroke:#ffdf78;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;paint-order:stroke;pointer-events:none}
 #board .target-reticle{fill:none;stroke:#ffe37e;stroke-width:1.25;stroke-opacity:.88;stroke-linecap:round;pointer-events:none}
 #board .target-reticle.focused{stroke:#fff2a4;stroke-opacity:1;stroke-width:1.65}
 #popup .aoe-nav{margin:1px 0 3px}
 @media(prefers-reduced-motion:reduce){#title .title-content:before,#title .title-content h2{animation:none;will-change:auto}}
+
+/* Alpha 0.5.7 — visible but gentle title-only scan effects. */
+#title .title-content:after{content:"";position:absolute;inset:25% 0 24%;z-index:-1;pointer-events:none;background:linear-gradient(180deg,transparent 38%,#79e8ff12 44%,#79e8ff80 49%,#c3ffffb0 50%,#79e8ff18 51%,transparent 60%);background-size:100% 240%;background-repeat:no-repeat;mask-image:linear-gradient(transparent,#000 9%,#000 88%,transparent);animation:titleScan 5s linear infinite}
+#title .title-content h2{position:relative;overflow:hidden}
+#title .title-content h2:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,#c5fbff32 48%,#d0ffff65 50%,transparent 65%);background-size:300% 100%;animation:titleShine 4s linear infinite}
+@keyframes titleScan{0%{background-position:0 100%;opacity:0}12%{opacity:.85}78%{opacity:.85}90%,100%{background-position:0 0;opacity:0}}
+@keyframes titleShine{0%{background-position:100% 0}65%,100%{background-position:0 0}}
+@media(orientation:landscape){#title .title-content:after{inset:0;mask-image:linear-gradient(90deg,#000 0%,#000 45%,transparent 88%)}}
+@media(prefers-reduced-motion:reduce){#title .title-content:after,#title .title-content h2:after{animation:none;display:none}}

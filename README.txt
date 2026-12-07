@@ -1,4 +1,4 @@
-GUNDAM ASSEMBLE — LOS CHECKER ALPHA 0.5.5
+GUNDAM ASSEMBLE — LOS CHECKER ALPHA 0.5.7
 Unofficial tabletop companion · separate from the main game
 
 QUICK START
@@ -50,3 +50,6 @@ Alpha 0.5.6 — Directional AoE and targeting feedback
 - Unit targets sort before Garrison/RWS. A thin yellow crosshair marks the selected target; AoE marks all eligible targets in the selected direction.
 - Manually selected targets remain selectable; terrain preview is still per target.
 - No engine, map, or base terrain formula changes.
+
+Alpha 0.5.7 — Visible title animation
+- Title scene drifts over six seconds, with a cyan scan band and a moving highlight across LOS CHECKER. Respects reduced-motion settings. No gameplay changes. New service worker cache version.
