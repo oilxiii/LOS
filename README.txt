@@ -26,3 +26,17 @@ Choose Shoulder Bash (critical), Hunter’s Edge (ability), Tail Blade or Heat R
 
 ALPHA 0.5.1 — FIT-FIRST RESPONSIVE LAYOUT
 Portrait: fit the full board at the top, put scrollable command/target preview beneath it. Landscape: fit the full board on the left, use the remaining width for larger scrollable commands on the right. Compact viewports retain a minimum command area, so map may scale down to fit; FIT restores the complete board. Menu selection and dragging do not resize the board. Rotation retains pieces, selected action and view. No changes to rules or calculation logic.
+
+Alpha 0.5.2 — Map-first floating panel
+- Battlefield fills the workspace in portrait and landscape; panel visibility does not resize the map.
+- Drag the panel header to reposition it. Minus/plus collapses/expands the panel.
+- ACT / DATA pages separate controls from target results. Select one target at a time; Accuracy and Push/Pull remain available. On very short screens only, body can scroll if unusually long content cannot fit.
+- UI-only change: LOS/range/accuracy/forced movement calculation unchanged from 0.5.1.
+- Chromium simulated viewport QA, not physical mobile hardware.
+
+Alpha 0.5.3 — Unified panel and faction feedback
+- Actions, selected target details, and Switch Side are in one movable panel; collapse remains available. On very short displays, internal scrolling remains available.
+- Selected and staged units retain their team-colored rim; selection uses a separate gold outline. The panel header also displays the current faction.
+- No calculation changes.
+
+Alpha 0.5.4 — All action/target options visible as buttons; forced movement uses arrow navigation. Hunter’s Edge targets adjacent enemies, including enemy Garrisons and RWS, not only units. Main game files unchanged.

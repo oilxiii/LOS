@@ -23,3 +23,17 @@ let puller={...psrc,type:'barbatos-lupus-rex'},pulled={...ptgt,r:7};let ps=L.mak
 // A board edge is excluded from the engine's direction options, not treated as collision.
 let edge={...ptgt,q:6,r:13},edgeSrc={...psrc,q:6,r:12};let es=L.makeState('azure-fang',[edgeSrc,edge]);for(const h of Object.values(es.board))h.elevation=0;assert.ok(L.forcedPaths(es,edgeSrc,edge,bash).every(r=>!r.collision));
 console.log('Forced movement checks passed: stay, branching, collision, occupied, elevation, direct damage, Pull Accuracy, adjacent Pull, edge, non-mutation');
+// Alpha 0.5.4: Enemy is broader than Enemy Unit (FAQ Q.88).
+for(const map of Object.keys(D.maps)){
+ const a={id:501,type:'gundam-vidar',kind:'unit',team:'fed',q:6,r:5};
+ for(const kind of ['unit','garrison','rws'])for(const team of ['fed','zeon']){
+  const t={id:502,kind,type:kind==='unit'?'gundam':kind==='rws'?'corax':'garrison',team,q:6,r:6};
+  const s=L.makeState(map,[a,t]);for(const h of Object.values(s.board)){h.elevation=0;h.terrain='ground'}
+  const w=L.moves(a).find(x=>x.id==='hunters-edge');assert.equal(w.kind,'enemyPiece');assert.equal(L.targets(s,a,w).some(x=>x.piece.id===t.id),team==='zeon');
+  if(team==='zeon'){const paths=L.forcedPaths(s,a,t,w);assert(paths.some(x=>x.path.length>1));assert(paths.every(x=>x.direct===1));}
+ }
+ const e={...a,type:'gundam-epyon'},g={id:503,kind:'garrison',type:'garrison',team:'zeon',q:6,r:7};
+ const s=L.makeState(map,[e,g]);for(const h of Object.values(s.board)){h.elevation=0;h.terrain='ground'}
+ const w=L.moves(e).find(x=>x.id==='epyon-heat-rod');assert(L.targets(s,e,w).some(x=>x.piece.id===g.id));assert(L.forcedPaths(s,e,g,w).some(x=>x.path.length===2));
+}
+console.log('14 Hunter’s Edge / Heat Rod target and forced-route regressions passed');
