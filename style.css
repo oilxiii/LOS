@@ -16,3 +16,28 @@
 #board .spawn-en{font-size:16px}#board .spawn-th{font-size:12px} #board .spawn-hint{animation-duration:1.9s}
 /* Alpha 0.4: per-target terrain accuracy and base dice. */
 .target-summary{border-top:1px solid #64849a70;margin:12px 0 8px;padding-top:10px;display:grid;gap:6px;overflow-wrap:anywhere}.target-summary h3{font:bold 12px monospace;color:#9df6bf;margin:0}.summary-action{font-size:12px;font-weight:700;color:#e1f1ff}.target-count{font-size:11px;font-weight:700;color:#a0eac0}.target-card{background:#101e2bc9;border:1px solid #567c9166;border-radius:7px;padding:6px;display:grid;gap:6px}.target-heading{display:flex;align-items:center;gap:5px;min-width:0;font-size:11px;font-weight:700}.target-heading img{width:28px;height:28px;object-fit:contain;flex-shrink:0}.target-heading small{font-size:9px;font-weight:400}.hit-result{display:flex;flex-wrap:wrap;gap:4px;justify-content:space-between;align-items:flex-start}.hit-result strong{color:#9cffb9;font-size:15px!important}.acc-value{font:bold 12px monospace;color:#b8c9d5}.positive{color:#8af6b5!important}.negative{color:#ffabab!important}.dice-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}.dice-strip span{background:#25313c;border:1px solid #53606d;border-radius:3px;text-align:center;font:bold 10px monospace;padding:3px 0;color:#a9b8c2}.dice-strip .hit-die{background:#1d583c;color:#c1ffda;border-color:#5ba97c}.dice-strip .critical-die{background:#6c5423;color:#ffeda6;border-color:#bc9451}.terrain-breakdown{display:grid;gap:4px;font-size:10px}.terrain-breakdown>div{display:flex;justify-content:space-between;align-items:center;gap:3px}.terrain-breakdown>div>b{font: bold 12px monospace;flex-shrink:0}.terrain-breakdown .th{margin-top:0!important;font-size:9px!important}.terrain-breakdown.not-applied{opacity:.55}.preview-note{font-size:10px;color:#adc2d0;margin:0}.no-roll{font-size:11px;color:#bee5f7}.target-summary .th{font-size:10px;font-weight:400}.target-card small{line-height:1.3}.target-card .th{margin-top:1px} @media(min-width:700px){.dice-strip{grid-template-columns:repeat(10,minmax(0,1fr))}.dice-strip span{font-size:10px}}
+
+.forced-panel{display:grid;gap:6px;border-top:1px solid #d1aa6266;padding-top:8px;margin-top:6px;color:#ffe3a6;font-size:11px}.forced-panel select{width:100%;min-width:0;background:#142333;color:#fff;border:1px solid #a99768;border-radius:5px;padding:7px;font-size:11px}.forced-result{display:grid;gap:4px;color:#f0d4a7}.forced-panel .forced-play{background:#4e4328;border-color:#bfa061;color:#fff3d4}.forced-panel small{white-space:normal}
+
+/* Alpha 0.5.1 — fit-first responsive map and command area. */
+#workspace{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:var(--map-span,65%) minmax(0,1fr);gap:0;min-width:0;min-height:0}
+#viewport{grid-column:1;grid-row:1;width:100%;height:100%;min-width:0;min-height:0;overflow:hidden}
+#popup{grid-column:1;grid-row:2;position:relative;inset:auto;width:100%;height:100%;max-height:none;min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;background:#17273980;border:0;border-top:1px solid #6a9bb354;padding:10px 12px max(10px,env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;align-content:start;align-items:start;container-type:inline-size}
+#popup>strong,#popup>small,#popup>.target-summary{grid-column:1/-1}
+#popup>strong{font-size:16px;line-height:1.2}#popup>small{font-size:11px}
+#popup button{font-size:13px;min-height:44px;margin:0;padding:9px;line-height:1.25}
+#popup button .th{font-size:11px}#popup .target-summary{margin:4px 0;padding-top:9px;gap:8px}
+#popup .target-summary h3{font-size:14px}#popup .summary-action,#popup .target-count{font-size:13px}
+#popup .target-card{padding:9px;gap:8px}#popup .target-heading{font-size:13px}#popup .target-heading img{width:34px;height:34px}
+#popup .hit-result strong{font-size:19px!important}#popup .acc-value{font-size:14px}#popup .terrain-breakdown{font-size:12px}#popup .terrain-breakdown .th{font-size:10px!important}
+#popup .dice-strip{grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}#popup .dice-strip span{font-size:12px;padding:5px 0}
+#popup .forced-panel{font-size:12px}#popup .forced-panel select{font-size:12px;min-height:38px}#popup .preview-note{font-size:11px}
+#workspace:has(#popup[hidden])::after{content:'SELECT A UNIT · แตะยูนิตเพื่อเลือกท่า';grid-row:2;grid-column:1;display:grid;place-content:center;text-align:center;padding:12px;color:#9cb6c7;font-size:12px;background:#14233250;border-top:1px solid #6a9bb330;pointer-events:none}
+@media(orientation:landscape){
+ #workspace{grid-template-columns:var(--map-span,65%) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+ #popup{grid-column:2;grid-row:1;border-top:0;border-left:1px solid #6a9bb354;padding:10px 12px;grid-template-columns:repeat(var(--command-columns,1),minmax(0,1fr))}
+ #workspace:has(#popup[hidden])::after{grid-column:2;grid-row:1;border-top:0;border-left:1px solid #6a9bb330}
+}
+#popup>button{min-width:0}
+@container(min-width:480px){#popup .target-summary{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}#popup .target-summary> :not(.target-card){grid-column:1/-1}}
+@media(max-width:350px){#popup{padding:8px}#popup button{font-size:12px;padding:7px}#popup .dice-strip{gap:2px}#popup .dice-strip span{font-size:10px}}

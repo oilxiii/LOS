@@ -21,4 +21,26 @@ function targets(s,u,w,zones=assessAll(s,u,w)){
  const all=[...s.units,...s.garrisons,...s.rws];
  return all.filter(t=>t.id!==u.id&&zones[E.key(t.q,t.r)]==='green'&&(w.kind==='attack'||w.kind.startsWith('enemy')?t.team!==u.team:w.kind.startsWith('ally')?t.team===u.team:false)).map(t=>({piece:t,distance:E.distance(u,t),...rollPreview(s,u,t,w)})).sort((a,b)=>a.distance-b.distance||a.piece.id-b.piece.id);
 }
-root.LOS={allowedUnit,moves,makeState,pattern,assess,assessAll,terrainAccuracy,rollPreview,targets};if(typeof module!=='undefined')module.exports=root.LOS;})(typeof window!=='undefined'?window:globalThis);
+// Preview forced movement with the same directional/step functions as the main game.
+function forcedEffect(w){
+ if(w.preAttack==='pull1')return {type:'Pull',steps:1,timing:'Before attack',direct:0};
+ if(w.critical==='push2')return {type:'Push',steps:2,timing:'On critical',direct:0};
+ if(w.critical==='push1Slow')return {type:'Push',steps:1,timing:'On critical',direct:0};
+ if(w.id==='hunters-edge')return {type:'Push',steps:2,timing:'Ability',direct:1};
+ return null;
+}
+function forcedPaths(s,u,t,w){
+ const effect=forcedEffect(w);if(!effect)return [];
+ const point=p=>({q:p.q,r:p.r});const paths=[];
+ const collideDamage=p=>p?.kind==='unit'&&D.units.find(d=>d.id===p.type)?.ignoreForcedCollisionDamage?0:2;
+ function record(path,collision=null){const end=path[path.length-1],victim=collision?.unit||collision?.garrison;const targetDamage=collision?collideDamage(t):0;const otherDamage=victim?collideDamage(victim):0;paths.push({path,end,collision:collision?{q:collision.q,r:collision.r,reason:collision.reason,piece:victim||null,base:!!collision.base}:null,targetDamage,otherDamage,direct:effect.direct,after:effect.type==='Pull'?rollPreview(s,u,{...t,...end},w):null});}
+ function walk(current,path,remaining){record(path);if(!remaining)return;
+  // Rebuild moving piece occupancy so later steps cannot see the old position.
+  const replace=arr=>arr.map(p=>p.id===t.id?current:p);
+  const local={...s,units:replace(s.units),garrisons:replace(s.garrisons),rws:replace(s.rws)};
+  const options=(effect.type==='Pull'?E.pullDirectionOptions:E.pushDirectionOptions)(local,u,current);
+  for(const option of options){const step=E.forcedPushStep(local,current,option.direction);if(step.type==='collision')record(path,step);else if(step.type==='move')walk({...current,q:step.q,r:step.r},[...path,point(step)],remaining-1);}
+ }
+ walk({...t,zone:'board'},[point(t)],effect.steps);return paths;
+}
+root.LOS={allowedUnit,moves,makeState,pattern,assess,assessAll,terrainAccuracy,rollPreview,targets,forcedEffect,forcedPaths};if(typeof module!=='undefined')module.exports=root.LOS;})(typeof window!=='undefined'?window:globalThis);
